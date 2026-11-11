@@ -5,7 +5,7 @@ Aplicação web para cadastrar, acompanhar, filtrar e excluir tarefas do dia a d
 
 Autora: Daniele Sant'Anna Vaz
 
-##Descrição e objetivo
+- Descrição e objetivo
 
 Manter uma rotina organizada fica mais fácil quando as atividades estão registradas, com prioridade e prazo definidos.
 
