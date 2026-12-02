@@ -96,6 +96,10 @@ form button:hover {
   color: #ffffff;
 }
 
+#botao-excluir-concluidas {
+  margin-bottom: 15px;
+}
+
 /* Indicadores */
 #area-indicadores {
   display: flex;

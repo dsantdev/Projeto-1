@@ -20,6 +20,7 @@ const filtroTexto = document.getElementById("filtro-texto");
 
 const listaTarefas = document.getElementById("lista-tarefas");
 
+const botaoExcluirConcluidas = document.getElementById("botao-excluir-concluidas");
 
 
 // ---------- Dados ----------
@@ -103,6 +104,19 @@ function excluirTarefa(id) {
 
   tarefas = tarefas.filter(function (tarefa) {
     return tarefa.id !== id;
+  });
+  atualizarTela();
+}
+
+function excluirConcluidas() {
+  const confirmou = confirm("Deseja excluir todas as tarefas concluídas?");
+
+  if (!confirmou) {
+    return;
+  }
+
+  tarefas = tarefas.filter(function (tarefa) {
+    return !tarefa.concluida;
   });
   atualizarTela();
 }
@@ -300,6 +314,7 @@ listaTarefas.addEventListener("click", function (evento) {
 filtroSituacao.addEventListener("change", exibirTarefas);
 filtroCategoria.addEventListener("change", exibirTarefas);
 filtroTexto.addEventListener("input", exibirTarefas);
+botaoExcluirConcluidas.addEventListener("click", excluirConcluidas);
 
 
 // Inicialização
