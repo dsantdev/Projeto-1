@@ -16,8 +16,11 @@ const totalConcluidas = document.getElementById("total-concluidas");
 
 const filtroSituacao = document.getElementById("filtro-situacao");
 const filtroCategoria = document.getElementById("filtro-categoria");
+const filtroTexto = document.getElementById("filtro-texto");
 
 const listaTarefas = document.getElementById("lista-tarefas");
+
+
 
 // ---------- Dados ----------
 // Cada tarefa: { id, descricao, categoria, prioridade, data, concluida }
@@ -109,6 +112,7 @@ function excluirTarefa(id) {
 function filtrarTarefas() {
   const situacao = filtroSituacao.value;
   const categoria = filtroCategoria.value;
+  const texto = filtroTexto.value.trim().toLowerCase();
 
   return tarefas.filter(function (tarefa) {
     const passaSituacao =
@@ -119,10 +123,11 @@ function filtrarTarefas() {
     const passaCategoria =
       categoria === "todas" || tarefa.categoria === categoria;
 
-    return passaSituacao && passaCategoria;
+    const passaTexto = tarefa.descricao.toLowerCase().includes(texto);
+
+    return passaSituacao && passaCategoria && passaTexto;
   });
 }
-
 
 // Exibição
 
@@ -294,6 +299,7 @@ listaTarefas.addEventListener("click", function (evento) {
 // Mudança nos filtros: só redesenha a lista
 filtroSituacao.addEventListener("change", exibirTarefas);
 filtroCategoria.addEventListener("change", exibirTarefas);
+filtroTexto.addEventListener("input", exibirTarefas);
 
 
 // Inicialização
