@@ -1,7 +1,3 @@
-// ============================================================
-// Gerenciador de Tarefas
-// Ciclo principal: alterar o array -> salvar -> redesenhar a tela
-// ============================================================
 
 // ---------- Constantes ----------
 const CHAVE_STORAGE = "gerenciador-tarefas";
@@ -27,9 +23,7 @@ const listaTarefas = document.getElementById("lista-tarefas");
 // Cada tarefa: { id, descricao, categoria, prioridade, data, concluida }
 let tarefas = [];
 
-// ============================================================
 // Armazenamento (localStorage)
-// ============================================================
 
 // Salva o array no navegador, convertido em texto (JSON)
 function salvarTarefas() {
@@ -52,9 +46,7 @@ function carregarTarefas() {
   }
 }
 
-// ============================================================
 // Validação
-// ============================================================
 
 // Retorna uma mensagem de erro ou, se estiver tudo certo, uma string vazia
 function validarFormulario() {
@@ -73,9 +65,8 @@ function validarFormulario() {
   return "";
 }
 
-// ============================================================
+
 // Ações sobre as tarefas
-// ============================================================
 
 function adicionarTarefa() {
   const novaTarefa = {
@@ -113,9 +104,7 @@ function excluirTarefa(id) {
   atualizarTela();
 }
 
-// ============================================================
 // Filtros (afetam só a visualização, nunca o array original)
-// ============================================================
 
 function filtrarTarefas() {
   const situacao = filtroSituacao.value;
@@ -134,9 +123,8 @@ function filtrarTarefas() {
   });
 }
 
-// ============================================================
+
 // Exibição
-// ============================================================
 
 // Converte AAAA-MM-DD em DD/MM/AAAA
 function formatarData(dataISO) {
@@ -263,9 +251,7 @@ function atualizarTela() {
   atualizarIndicadores();
 }
 
-// ============================================================
 // Eventos
-// ============================================================
 
 // Envio do formulário
 formTarefa.addEventListener("submit", function (evento) {
@@ -309,9 +295,8 @@ listaTarefas.addEventListener("click", function (evento) {
 filtroSituacao.addEventListener("change", exibirTarefas);
 filtroCategoria.addEventListener("change", exibirTarefas);
 
-// ============================================================
+
 // Inicialização
-// ============================================================
 
 tarefas = carregarTarefas();
 exibirTarefas();
