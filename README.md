@@ -1,4 +1,5 @@
-# Projeto-1
+Projeto 1
+
 O Projeto 1 é o primeiro projeto desenvolvido na aula de Desenvolvimento Front End do Curso de Formação Acelerada do Instituto Hardware.
 
 Aplicação web para cadastrar, acompanhar, filtrar e excluir tarefas do dia a dia, com os dados salvos no próprio navegador.
